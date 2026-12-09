@@ -1,0 +1,784 @@
+// csgo_gc server inventory (config.txt "inventory_mode" "1") - made by tools/gen_server_inventory2015.py from the
+// CS:GO 2015 items_game.txt. Edit by hand if you want: numbers in "" , // starts a comment.
+"server_inventory"
+{
+	// one file per player: <players_folder>/<steam id 64>.txt (relative to the server folder)
+	"players_folder"		"csgo_gc/players"
+	// most items a player can have; a full inventory gets no drops (more items = the game lags on every StatTrak kill)
+	"max_items"			"1000"
+	// 1 = ESC -> Inventory also works while alive and in competitive (the 2015 game normally blocks it)
+	"inventory_in_game"	"1"
+
+	// every player always has these: never used up, can not be deleted, can not be traded
+	"permanent"
+	{
+		"1203"		"Weapon Case Key"
+		"1204"		"E-Sports Weapon Case Key 1"
+		"1212"		"Sticker Crate Key"
+		"1214"		"Community Case Key 1"
+		"1303"		"Community Case Key 2"
+		"1308"		"Community Sticker Capsule 1 Key June 2014"
+		"1307"		"Community Case Key 3 June 2014"
+		"1313"		"Community Case Key 4"
+		"1322"		"Community Case Key 5"
+		"1323"		"Community Case Key 6"
+		"1325"		"Community Case Key 7"
+		"1330"		"Falchion Case Key"
+		"1333"		"Community Case Key 9"
+		"1334"		"crate_community_10 Key"
+		"1200"		"Name Tag"
+	}
+
+	// end of the match (the game says who gets drops; nobody listed = every player of the server)
+	"match_end"
+	{
+		"every_player"
+		{
+			"cases"		"2"		// random cases from "cases"
+			"stickers"	"2"		// random stickers from "stickers"
+		}
+		"random_players"
+		{
+			"players"			"1"		// how many random players get map items
+			"items"				"1"		// map items each of them gets
+			"souvenir_chance"	"50"	// percent: souvenir package of the map instead of a collection skin (Cannot Be Traded)
+		}
+	}
+
+	// def index + weight (bigger = drops more often)
+	"cases"
+	{
+		"4001"		"1"		// crate_valve_1
+		"4002"		"1"		// crate_esports_2013
+		"4003"		"1"		// crate_operation_ii
+		"4004"		"1"		// crate_valve_2
+		"4005"		"1"		// crate_esports_2013_winter
+		"4009"		"1"		// crate_community_1
+		"4010"		"1"		// crate_valve_3
+		"4011"		"1"		// crate_community_2
+		"4017"		"1"		// crate_community_3
+		"4018"		"1"		// crate_community_4
+		"4019"		"1"		// crate_esports_2014_summer
+		"4029"		"1"		// crate_operation_vanguard
+		"4061"		"1"		// crate_community_6
+		"4089"		"1"		// crate_community_7
+		"4091"		"1"		// crate_community_8
+		"4138"		"1"		// crate_community_9
+		"4186"		"1"		// crate_community_10
+	}
+
+	// sticker kit id + weight (like opening a random sticker capsule)
+	"stickers"
+	{
+		"13"		"0.080645"		// std_thirteen
+		"14"		"0.080645"		// std_aces_high
+		"15"		"0.053763"		// std_aces_high_holo
+		"16"		"0.080645"		// std_conquered
+		"17"		"0.080645"		// std_destroy
+		"18"		"0.080645"		// std_dispatch
+		"19"		"0.080645"		// std_fearsome
+		"20"		"0.053763"		// std_fearsome_holo
+		"21"		"0.080645"		// std_guarding_hell
+		"22"		"0.080645"		// std_lemon
+		"23"		"0.080645"		// std_luck
+		"24"		"0.080645"		// std_vigilance
+		"25"		"0.053763"		// std_vigilance_holo
+		"26"		"0.016129"		// std_thirteen_foil
+		"27"		"0.016129"		// std_luck_foil
+		"31"		"0.040323"		// std2_bish_holo
+		"32"		"0.040323"		// std2_bash_holo
+		"33"		"0.040323"		// std2_bosh_holo
+		"34"		"0.080645"		// std2_banana
+		"35"		"0.080645"		// std2_bomb_code
+		"36"		"0.080645"		// std2_chicken_lover
+		"37"		"0.016129"		// std_crown_foil
+		"38"		"0.080645"		// std2_goodgame
+		"39"		"0.080645"		// std2_goodluck
+		"40"		"0.080645"		// std2_havefun
+		"41"		"0.080645"		// std2_lets_roll_oll
+		"42"		"0.040323"		// std2_lets_roll_oll_holo
+		"43"		"0.080645"		// std2_metal
+		"44"		"0.080645"		// std2_nice_shot
+		"46"		"0.016129"		// std2_stupid_banana_foil
+		"47"		"0.080645"		// std2_welcome_clutch
+		"48"		"0.100806"		// kat2014_3dmax
+		"49"		"0.020161"		// kat2014_3dmax_holo
+		"50"		"0.100806"		// kat2014_complexity
+		"51"		"0.020161"		// kat2014_complexity_holo
+		"52"		"0.100806"		// kat2014_dignitas
+		"53"		"0.020161"		// kat2014_dignitas_holo
+		"55"		"0.100806"		// kat2014_fnatic
+		"56"		"0.020161"		// kat2014_fnatic_holo
+		"57"		"0.100806"		// kat2014_hellraisers
+		"58"		"0.020161"		// kat2014_hellraisers_holo
+		"59"		"0.100806"		// kat2014_ibuypower
+		"60"		"0.020161"		// kat2014_ibuypower_holo
+		"61"		"0.100806"		// kat2014_ldlc
+		"62"		"0.020161"		// kat2014_ldlc_holo
+		"63"		"0.100806"		// kat2014_lgb
+		"64"		"0.020161"		// kat2014_lgb_holo
+		"65"		"0.100806"		// kat2014_mousesports
+		"66"		"0.020161"		// kat2014_mousesports_holo
+		"67"		"0.100806"		// kat2014_mystik
+		"68"		"0.020161"		// kat2014_mystik_holo
+		"69"		"0.100806"		// kat2014_navi
+		"70"		"0.020161"		// kat2014_navi_holo
+		"71"		"0.100806"		// kat2014_ninjasinpyjamas
+		"72"		"0.020161"		// kat2014_ninjasinpyjamas_holo
+		"73"		"0.100806"		// kat2014_reason
+		"74"		"0.020161"		// kat2014_reason_holo
+		"75"		"0.100806"		// kat2014_titan
+		"76"		"0.020161"		// kat2014_titan_holo
+		"77"		"0.100806"		// kat2014_virtuspro
+		"78"		"0.020161"		// kat2014_virtuspro_holo
+		"79"		"0.100806"		// kat2014_voxeminor
+		"80"		"0.020161"		// kat2014_voxeminor_holo
+		"81"		"0.032258"		// kat2014_esl1_foil
+		"82"		"0.032258"		// kat2014_esl2_foil
+		"101"		"0.073314"		// comm01_backstab
+		"104"		"0.073314"		// comm01_bomb_doge
+		"105"		"0.073314"		// comm01_burn_them_all
+		"107"		"0.008065"		// comm01_flammable_foil
+		"108"		"0.008065"		// comm01_headhunter_foil
+		"109"		"0.073314"		// comm01_llama_cannon
+		"110"		"0.008065"		// comm01_new_sheriff_foil
+		"111"		"0.073314"		// comm01_other_awp
+		"112"		"0.073314"		// comm01_shavemaster
+		"113"		"0.073314"		// comm01_skull
+		"114"		"0.073314"		// comm01_sneaky_beaky
+		"115"		"0.008065"		// comm01_swag_foil
+		"116"		"0.080645"		// comm01_teamwork_holo
+		"117"		"0.073314"		// comm01_to_b_or_not_to_b
+		"119"		"0.073314"		// comm01_pocket_bbq
+		"120"		"0.073314"		// comm01_death_comes
+		"121"		"0.080645"		// comm01_rekt_holo
+		"122"		"0.115207"		// cologne2014_cloud9
+		"123"		"0.023041"		// cologne2014_cloud9_holo
+		"124"		"0.115207"		// cologne2014_fnatic
+		"125"		"0.023041"		// cologne2014_fnatic_holo
+		"126"		"0.115207"		// cologne2014_hellraisers
+		"127"		"0.023041"		// cologne2014_hellraisers_holo
+		"128"		"0.115207"		// cologne2014_ninjasinpyjamas
+		"129"		"0.023041"		// cologne2014_ninjasinpyjamas_holo
+		"130"		"0.115207"		// cologne2014_teamdignitas
+		"131"		"0.023041"		// cologne2014_teamdignitas_holo
+		"132"		"0.115207"		// cologne2014_teamldlc
+		"133"		"0.023041"		// cologne2014_teamldlc_holo
+		"134"		"0.115207"		// cologne2014_virtuspro
+		"135"		"0.023041"		// cologne2014_virtuspro_holo
+		"136"		"0.089606"		// cologne2014_copenhagenwolves
+		"137"		"0.017921"		// cologne2014_copenhagenwolves_holo
+		"138"		"0.089606"		// cologne2014_datteam
+		"139"		"0.017921"		// cologne2014_datteam_holo
+		"140"		"0.089606"		// cologne2014_epsilonesports
+		"141"		"0.017921"		// cologne2014_epsilonesports_holo
+		"142"		"0.089606"		// cologne2014_ibuypower
+		"143"		"0.017921"		// cologne2014_ibuypower_holo
+		"144"		"0.089606"		// cologne2014_londonconspiracy
+		"145"		"0.017921"		// cologne2014_londonconspiracy_holo
+		"146"		"0.089606"		// cologne2014_navi
+		"147"		"0.017921"		// cologne2014_navi_holo
+		"148"		"0.089606"		// cologne2014_titan
+		"149"		"0.017921"		// cologne2014_titan_holo
+		"150"		"0.089606"		// cologne2014_voxeminor
+		"151"		"0.017921"		// cologne2014_voxeminor_holo
+		"152"		"0.089606"		// cologne2014_wolf
+		"153"		"0.017921"		// cologne2014_wolf_holo
+		"154"		"0.032258"		// cologne2014_esl_a
+		"155"		"0.032258"		// cologne2014_esl_b
+		"199"		"0.138889"		// dhw2014_fnatic_holo
+		"200"		"0.023810"		// dhw2014_fnatic_foil
+		"202"		"0.138889"		// dhw2014_cloud9_holo
+		"203"		"0.023810"		// dhw2014_cloud9_foil
+		"208"		"0.138889"		// dhw2014_virtuspro_holo
+		"209"		"0.023810"		// dhw2014_virtuspro_foil
+		"211"		"0.138889"		// dhw2014_ninjasinpyjamas_holo
+		"212"		"0.023810"		// dhw2014_ninjasinpyjamas_foil
+		"214"		"0.138889"		// dhw2014_navi_holo
+		"215"		"0.023810"		// dhw2014_navi_foil
+		"220"		"0.138889"		// dhw2014_dignitas_holo
+		"221"		"0.023810"		// dhw2014_dignitas_foil
+		"231"		"0.023810"		// dhw2014_dhw_foil
+		"287"		"0.104167"		// eslkatowice2015_3dmax_holo
+		"288"		"0.018519"		// eslkatowice2015_3dmax_foil
+		"291"		"0.104167"		// eslkatowice2015_cloud9_holo
+		"292"		"0.018519"		// eslkatowice2015_cloud9_foil
+		"295"		"0.104167"		// eslkatowice2015_counterlogic_holo
+		"296"		"0.018519"		// eslkatowice2015_counterlogic_foil
+		"300"		"0.037037"		// eslkatowice2015_esl_a_foil
+		"303"		"0.104167"		// eslkatowice2015_flipsid3_holo
+		"304"		"0.018519"		// eslkatowice2015_flipsid3_foil
+		"307"		"0.104167"		// eslkatowice2015_fnatic_holo
+		"308"		"0.018519"		// eslkatowice2015_fnatic_foil
+		"311"		"0.104167"		// eslkatowice2015_hellraisers_holo
+		"312"		"0.018519"		// eslkatowice2015_hellraisers_foil
+		"315"		"0.104167"		// eslkatowice2015_keyd_holo
+		"316"		"0.018519"		// eslkatowice2015_keyd_foil
+		"319"		"0.104167"		// eslkatowice2015_lgb_holo
+		"320"		"0.018519"		// eslkatowice2015_lgb_foil
+		"323"		"0.104167"		// eslkatowice2015_navi_holo
+		"324"		"0.018519"		// eslkatowice2015_navi_foil
+		"327"		"0.104167"		// eslkatowice2015_ninjasinpyjamas_holo
+		"328"		"0.018519"		// eslkatowice2015_ninjasinpyjamas_foil
+		"331"		"0.104167"		// eslkatowice2015_pentasports_holo
+		"332"		"0.018519"		// eslkatowice2015_pentasports_foil
+		"335"		"0.104167"		// eslkatowice2015_teamenvyus_holo
+		"336"		"0.018519"		// eslkatowice2015_teamenvyus_foil
+		"339"		"0.104167"		// eslkatowice2015_teamsolomid_holo
+		"340"		"0.018519"		// eslkatowice2015_teamsolomid_foil
+		"343"		"0.104167"		// eslkatowice2015_titan_holo
+		"344"		"0.018519"		// eslkatowice2015_titan_foil
+		"347"		"0.104167"		// eslkatowice2015_virtuspro_holo
+		"348"		"0.018519"		// eslkatowice2015_virtuspro_foil
+		"351"		"0.104167"		// eslkatowice2015_voxeminor_holo
+		"352"		"0.018519"		// eslkatowice2015_voxeminor_foil
+		"355"		"0.067204"		// enfu_chicken
+		"356"		"0.067204"		// enfu_bombsquad
+		"357"		"0.016129"		// enfu_bombsquad_foil
+		"358"		"0.067204"		// enfu_guru
+		"359"		"0.067204"		// enfu_ninja
+		"360"		"0.016129"		// enfu_ninja_foil
+		"361"		"0.067204"		// enfu_samurai
+		"362"		"0.067204"		// enfu_skullfulilboney
+		"363"		"0.067204"		// enfu_skullfuskulltorgeist
+		"364"		"0.067204"		// enfu_skullfutrooop
+		"365"		"0.067204"		// enfu_soldier
+		"366"		"0.067204"		// enfu_spartan
+		"367"		"0.067204"		// enfu_unicorn
+		"368"		"0.161290"		// enfu_unicorn_holo
+		"369"		"0.067204"		// enfu_zombie
+		"380"		"0.010000"		// eslcologne2015_signature_pronax
+		"381"		"0.002500"		// eslcologne2015_signature_pronax_foil
+		"383"		"0.010000"		// eslcologne2015_signature_flusha
+		"384"		"0.002500"		// eslcologne2015_signature_flusha_foil
+		"386"		"0.010000"		// eslcologne2015_signature_jw
+		"387"		"0.002500"		// eslcologne2015_signature_jw_foil
+		"389"		"0.010000"		// eslcologne2015_signature_krimz
+		"390"		"0.002500"		// eslcologne2015_signature_krimz_foil
+		"392"		"0.010000"		// eslcologne2015_signature_olofmeister
+		"393"		"0.002500"		// eslcologne2015_signature_olofmeister_foil
+		"395"		"0.010000"		// eslcologne2015_signature_fallen
+		"396"		"0.002500"		// eslcologne2015_signature_fallen_foil
+		"398"		"0.010000"		// eslcologne2015_signature_steel
+		"399"		"0.002500"		// eslcologne2015_signature_steel_foil
+		"401"		"0.010000"		// eslcologne2015_signature_fer
+		"402"		"0.002500"		// eslcologne2015_signature_fer_foil
+		"404"		"0.010000"		// eslcologne2015_signature_boltz
+		"405"		"0.002500"		// eslcologne2015_signature_boltz_foil
+		"407"		"0.010000"		// eslcologne2015_signature_coldzera
+		"408"		"0.002500"		// eslcologne2015_signature_coldzera_foil
+		"410"		"0.010000"		// eslcologne2015_signature_guardian
+		"411"		"0.002500"		// eslcologne2015_signature_guardian_foil
+		"413"		"0.010000"		// eslcologne2015_signature_zeus
+		"414"		"0.002500"		// eslcologne2015_signature_zeus_foil
+		"416"		"0.010000"		// eslcologne2015_signature_seized
+		"417"		"0.002500"		// eslcologne2015_signature_seized_foil
+		"419"		"0.010000"		// eslcologne2015_signature_edward
+		"420"		"0.002500"		// eslcologne2015_signature_edward_foil
+		"422"		"0.010000"		// eslcologne2015_signature_flamie
+		"423"		"0.002500"		// eslcologne2015_signature_flamie_foil
+		"425"		"0.010000"		// eslcologne2015_signature_xizt
+		"426"		"0.002500"		// eslcologne2015_signature_xizt_foil
+		"428"		"0.010000"		// eslcologne2015_signature_forest
+		"429"		"0.002500"		// eslcologne2015_signature_forest_foil
+		"431"		"0.010000"		// eslcologne2015_signature_getright
+		"432"		"0.002500"		// eslcologne2015_signature_getright_foil
+		"434"		"0.010000"		// eslcologne2015_signature_friberg
+		"435"		"0.002500"		// eslcologne2015_signature_friberg_foil
+		"437"		"0.010000"		// eslcologne2015_signature_allu
+		"438"		"0.002500"		// eslcologne2015_signature_allu_foil
+		"440"		"0.010000"		// eslcologne2015_signature_kennys
+		"441"		"0.002500"		// eslcologne2015_signature_kennys_foil
+		"443"		"0.010000"		// eslcologne2015_signature_kioshima
+		"444"		"0.002500"		// eslcologne2015_signature_kioshima_foil
+		"446"		"0.010000"		// eslcologne2015_signature_happy
+		"447"		"0.002500"		// eslcologne2015_signature_happy_foil
+		"449"		"0.010000"		// eslcologne2015_signature_apex
+		"450"		"0.002500"		// eslcologne2015_signature_apex_foil
+		"452"		"0.010000"		// eslcologne2015_signature_nbk
+		"453"		"0.002500"		// eslcologne2015_signature_nbk_foil
+		"455"		"0.010000"		// eslcologne2015_signature_karrigan
+		"456"		"0.002500"		// eslcologne2015_signature_karrigan_foil
+		"458"		"0.010000"		// eslcologne2015_signature_device
+		"459"		"0.002500"		// eslcologne2015_signature_device_foil
+		"461"		"0.010000"		// eslcologne2015_signature_dupreeh
+		"462"		"0.002500"		// eslcologne2015_signature_dupreeh_foil
+		"464"		"0.010000"		// eslcologne2015_signature_xyp9x
+		"465"		"0.002500"		// eslcologne2015_signature_xyp9x_foil
+		"467"		"0.010000"		// eslcologne2015_signature_cajunb
+		"468"		"0.002500"		// eslcologne2015_signature_cajunb_foil
+		"470"		"0.010000"		// eslcologne2015_signature_neo
+		"471"		"0.002500"		// eslcologne2015_signature_neo_foil
+		"473"		"0.010000"		// eslcologne2015_signature_pasha
+		"474"		"0.002500"		// eslcologne2015_signature_pasha_foil
+		"476"		"0.010000"		// eslcologne2015_signature_taz
+		"477"		"0.002500"		// eslcologne2015_signature_taz_foil
+		"479"		"0.010000"		// eslcologne2015_signature_snax
+		"480"		"0.002500"		// eslcologne2015_signature_snax_foil
+		"482"		"0.010000"		// eslcologne2015_signature_byali
+		"483"		"0.002500"		// eslcologne2015_signature_byali_foil
+		"485"		"0.010000"		// eslcologne2015_signature_chrisj
+		"486"		"0.002500"		// eslcologne2015_signature_chrisj_foil
+		"488"		"0.010000"		// eslcologne2015_signature_gobb
+		"489"		"0.002500"		// eslcologne2015_signature_gobb_foil
+		"491"		"0.010000"		// eslcologne2015_signature_denis
+		"492"		"0.002500"		// eslcologne2015_signature_denis_foil
+		"494"		"0.010000"		// eslcologne2015_signature_nex
+		"495"		"0.002500"		// eslcologne2015_signature_nex_foil
+		"497"		"0.010000"		// eslcologne2015_signature_spiidi
+		"498"		"0.002500"		// eslcologne2015_signature_spiidi_foil
+		"500"		"0.010000"		// eslcologne2015_signature_azr
+		"501"		"0.002500"		// eslcologne2015_signature_azr_foil
+		"503"		"0.010000"		// eslcologne2015_signature_havoc
+		"504"		"0.002500"		// eslcologne2015_signature_havoc_foil
+		"506"		"0.010000"		// eslcologne2015_signature_jks
+		"507"		"0.002500"		// eslcologne2015_signature_jks_foil
+		"509"		"0.010000"		// eslcologne2015_signature_spunj
+		"510"		"0.002500"		// eslcologne2015_signature_spunj_foil
+		"512"		"0.010000"		// eslcologne2015_signature_yam
+		"513"		"0.002500"		// eslcologne2015_signature_yam_foil
+		"515"		"0.010000"		// eslcologne2015_signature_ustilo
+		"516"		"0.002500"		// eslcologne2015_signature_ustilo_foil
+		"518"		"0.010000"		// eslcologne2015_signature_rickeh
+		"519"		"0.002500"		// eslcologne2015_signature_rickeh_foil
+		"521"		"0.010000"		// eslcologne2015_signature_emagine
+		"522"		"0.002500"		// eslcologne2015_signature_emagine_foil
+		"524"		"0.010000"		// eslcologne2015_signature_snyper
+		"525"		"0.002500"		// eslcologne2015_signature_snyper_foil
+		"527"		"0.010000"		// eslcologne2015_signature_james
+		"528"		"0.002500"		// eslcologne2015_signature_james_foil
+		"530"		"0.010000"		// eslcologne2015_signature_markeloff
+		"531"		"0.002500"		// eslcologne2015_signature_markeloff_foil
+		"533"		"0.010000"		// eslcologne2015_signature_b1ad3
+		"534"		"0.002500"		// eslcologne2015_signature_b1ad3_foil
+		"536"		"0.010000"		// eslcologne2015_signature_bondik
+		"537"		"0.002500"		// eslcologne2015_signature_bondik_foil
+		"539"		"0.010000"		// eslcologne2015_signature_worldedit
+		"540"		"0.002500"		// eslcologne2015_signature_worldedit_foil
+		"542"		"0.010000"		// eslcologne2015_signature_davcost
+		"543"		"0.002500"		// eslcologne2015_signature_davcost_foil
+		"545"		"0.010000"		// eslcologne2015_signature_dennis
+		"546"		"0.002500"		// eslcologne2015_signature_dennis_foil
+		"548"		"0.010000"		// eslcologne2015_signature_scream
+		"549"		"0.002500"		// eslcologne2015_signature_scream_foil
+		"551"		"0.010000"		// eslcologne2015_signature_rain
+		"552"		"0.002500"		// eslcologne2015_signature_rain_foil
+		"554"		"0.010000"		// eslcologne2015_signature_maikelele
+		"555"		"0.002500"		// eslcologne2015_signature_maikelele_foil
+		"557"		"0.010000"		// eslcologne2015_signature_fox
+		"558"		"0.002500"		// eslcologne2015_signature_fox_foil
+		"560"		"0.010000"		// eslcologne2015_signature_rallen
+		"561"		"0.002500"		// eslcologne2015_signature_rallen_foil
+		"563"		"0.010000"		// eslcologne2015_signature_hyper
+		"564"		"0.002500"		// eslcologne2015_signature_hyper_foil
+		"566"		"0.010000"		// eslcologne2015_signature_peet
+		"567"		"0.002500"		// eslcologne2015_signature_peet_foil
+		"569"		"0.010000"		// eslcologne2015_signature_furlan
+		"570"		"0.002500"		// eslcologne2015_signature_furlan_foil
+		"572"		"0.010000"		// eslcologne2015_signature_gruby
+		"573"		"0.002500"		// eslcologne2015_signature_gruby_foil
+		"575"		"0.010000"		// eslcologne2015_signature_maniac
+		"576"		"0.002500"		// eslcologne2015_signature_maniac_foil
+		"578"		"0.010000"		// eslcologne2015_signature_ex6tenz
+		"579"		"0.002500"		// eslcologne2015_signature_ex6tenz_foil
+		"581"		"0.010000"		// eslcologne2015_signature_shox
+		"582"		"0.002500"		// eslcologne2015_signature_shox_foil
+		"584"		"0.010000"		// eslcologne2015_signature_smithzz
+		"585"		"0.002500"		// eslcologne2015_signature_smithzz_foil
+		"587"		"0.010000"		// eslcologne2015_signature_rpk
+		"588"		"0.002500"		// eslcologne2015_signature_rpk_foil
+		"590"		"0.010000"		// eslcologne2015_signature_hazed
+		"591"		"0.002500"		// eslcologne2015_signature_hazed_foil
+		"593"		"0.010000"		// eslcologne2015_signature_fns
+		"594"		"0.002500"		// eslcologne2015_signature_fns_foil
+		"596"		"0.010000"		// eslcologne2015_signature_jdm64
+		"597"		"0.002500"		// eslcologne2015_signature_jdm64_foil
+		"599"		"0.010000"		// eslcologne2015_signature_reltuc
+		"600"		"0.002500"		// eslcologne2015_signature_reltuc_foil
+		"602"		"0.010000"		// eslcologne2015_signature_tarik
+		"603"		"0.002500"		// eslcologne2015_signature_tarik_foil
+		"605"		"0.010000"		// eslcologne2015_signature_nothing
+		"606"		"0.002500"		// eslcologne2015_signature_nothing_foil
+		"608"		"0.010000"		// eslcologne2015_signature_sgares
+		"609"		"0.002500"		// eslcologne2015_signature_sgares_foil
+		"611"		"0.010000"		// eslcologne2015_signature_shroud
+		"612"		"0.002500"		// eslcologne2015_signature_shroud_foil
+		"614"		"0.010000"		// eslcologne2015_signature_freakazoid
+		"615"		"0.002500"		// eslcologne2015_signature_freakazoid_foil
+		"617"		"0.010000"		// eslcologne2015_signature_skadoodle
+		"618"		"0.002500"		// eslcologne2015_signature_skadoodle_foil
+		"621"		"0.111111"		// eslcologne2015_team_fnatic_foil
+		"624"		"0.111111"		// eslcologne2015_team_virtuspro_foil
+		"627"		"0.111111"		// eslcologne2015_team_mousesports_foil
+		"630"		"0.111111"		// eslcologne2015_team_navi_foil
+		"633"		"0.111111"		// eslcologne2015_team_renegades_foil
+		"636"		"0.111111"		// eslcologne2015_team_kinguin_foil
+		"639"		"0.111111"		// eslcologne2015_team_ebettle_foil
+		"642"		"0.111111"		// eslcologne2015_team_cloud9_foil
+		"645"		"0.111111"		// eslcologne2015_team_ninjasinpyjamas_foil
+		"648"		"0.111111"		// eslcologne2015_team_envyus_foil
+		"651"		"0.111111"		// eslcologne2015_team_luminositygaming_foil
+		"654"		"0.111111"		// eslcologne2015_team_solomid_foil
+		"657"		"0.111111"		// eslcologne2015_team_teamimmunity_foil
+		"660"		"0.111111"		// eslcologne2015_team_flipside_foil
+		"663"		"0.111111"		// eslcologne2015_team_titan_foil
+		"666"		"0.111111"		// eslcologne2015_team_clg_foil
+		"669"		"0.222222"		// eslcologne2015_team_esl_foil
+		"671"		"0.011111"		// cluj2015_signature_reltuc
+		"672"		"0.001389"		// cluj2015_signature_reltuc_foil
+		"674"		"0.011111"		// cluj2015_signature_fns
+		"675"		"0.001389"		// cluj2015_signature_fns_foil
+		"677"		"0.011111"		// cluj2015_signature_hazed
+		"678"		"0.001389"		// cluj2015_signature_hazed_foil
+		"680"		"0.011111"		// cluj2015_signature_jdm64
+		"681"		"0.001389"		// cluj2015_signature_jdm64_foil
+		"683"		"0.011111"		// cluj2015_signature_tarik
+		"684"		"0.001389"		// cluj2015_signature_tarik_foil
+		"686"		"0.011111"		// cluj2015_signature_freakazoid
+		"687"		"0.001389"		// cluj2015_signature_freakazoid_foil
+		"689"		"0.011111"		// cluj2015_signature_sgares
+		"690"		"0.001389"		// cluj2015_signature_sgares_foil
+		"692"		"0.011111"		// cluj2015_signature_shroud
+		"693"		"0.001389"		// cluj2015_signature_shroud_foil
+		"695"		"0.011111"		// cluj2015_signature_skadoodle
+		"696"		"0.001389"		// cluj2015_signature_skadoodle_foil
+		"698"		"0.011111"		// cluj2015_signature_nothing
+		"699"		"0.001389"		// cluj2015_signature_nothing_foil
+		"701"		"0.011111"		// cluj2015_signature_apex
+		"702"		"0.001389"		// cluj2015_signature_apex_foil
+		"704"		"0.011111"		// cluj2015_signature_happy
+		"705"		"0.001389"		// cluj2015_signature_happy_foil
+		"707"		"0.011111"		// cluj2015_signature_kioshima
+		"708"		"0.001389"		// cluj2015_signature_kioshima_foil
+		"710"		"0.011111"		// cluj2015_signature_kennys
+		"711"		"0.001389"		// cluj2015_signature_kennys_foil
+		"713"		"0.011111"		// cluj2015_signature_nbk
+		"714"		"0.001389"		// cluj2015_signature_nbk_foil
+		"716"		"0.011111"		// cluj2015_signature_b1ad3
+		"717"		"0.001389"		// cluj2015_signature_b1ad3_foil
+		"719"		"0.011111"		// cluj2015_signature_bondik
+		"720"		"0.001389"		// cluj2015_signature_bondik_foil
+		"722"		"0.011111"		// cluj2015_signature_davcost
+		"723"		"0.001389"		// cluj2015_signature_davcost_foil
+		"725"		"0.011111"		// cluj2015_signature_markeloff
+		"726"		"0.001389"		// cluj2015_signature_markeloff_foil
+		"728"		"0.011111"		// cluj2015_signature_worldedit
+		"729"		"0.001389"		// cluj2015_signature_worldedit_foil
+		"731"		"0.011111"		// cluj2015_signature_flusha
+		"732"		"0.001389"		// cluj2015_signature_flusha_foil
+		"734"		"0.011111"		// cluj2015_signature_jw
+		"735"		"0.001389"		// cluj2015_signature_jw_foil
+		"737"		"0.011111"		// cluj2015_signature_krimz
+		"738"		"0.001389"		// cluj2015_signature_krimz_foil
+		"740"		"0.011111"		// cluj2015_signature_olofmeister
+		"741"		"0.001389"		// cluj2015_signature_olofmeister_foil
+		"743"		"0.011111"		// cluj2015_signature_pronax
+		"744"		"0.001389"		// cluj2015_signature_pronax_foil
+		"746"		"0.011111"		// cluj2015_signature_dennis
+		"747"		"0.001389"		// cluj2015_signature_dennis_foil
+		"749"		"0.011111"		// cluj2015_signature_fox
+		"750"		"0.001389"		// cluj2015_signature_fox_foil
+		"752"		"0.011111"		// cluj2015_signature_maikelele
+		"753"		"0.001389"		// cluj2015_signature_maikelele_foil
+		"755"		"0.011111"		// cluj2015_signature_rain
+		"756"		"0.001389"		// cluj2015_signature_rain_foil
+		"758"		"0.011111"		// cluj2015_signature_jkaem
+		"759"		"0.001389"		// cluj2015_signature_jkaem_foil
+		"761"		"0.011111"		// cluj2015_signature_boltz
+		"762"		"0.001389"		// cluj2015_signature_boltz_foil
+		"764"		"0.011111"		// cluj2015_signature_coldzera
+		"765"		"0.001389"		// cluj2015_signature_coldzera_foil
+		"767"		"0.011111"		// cluj2015_signature_fallen
+		"768"		"0.001389"		// cluj2015_signature_fallen_foil
+		"770"		"0.011111"		// cluj2015_signature_fer
+		"771"		"0.001389"		// cluj2015_signature_fer_foil
+		"773"		"0.011111"		// cluj2015_signature_steel
+		"774"		"0.001389"		// cluj2015_signature_steel_foil
+		"776"		"0.011111"		// cluj2015_signature_chrisj
+		"777"		"0.001389"		// cluj2015_signature_chrisj_foil
+		"779"		"0.011111"		// cluj2015_signature_denis
+		"780"		"0.001389"		// cluj2015_signature_denis_foil
+		"782"		"0.011111"		// cluj2015_signature_gobb
+		"783"		"0.001389"		// cluj2015_signature_gobb_foil
+		"785"		"0.011111"		// cluj2015_signature_nex
+		"786"		"0.001389"		// cluj2015_signature_nex_foil
+		"788"		"0.011111"		// cluj2015_signature_niko
+		"789"		"0.001389"		// cluj2015_signature_niko_foil
+		"791"		"0.011111"		// cluj2015_signature_edward
+		"792"		"0.001389"		// cluj2015_signature_edward_foil
+		"794"		"0.011111"		// cluj2015_signature_flamie
+		"795"		"0.001389"		// cluj2015_signature_flamie_foil
+		"797"		"0.011111"		// cluj2015_signature_guardian
+		"798"		"0.001389"		// cluj2015_signature_guardian_foil
+		"800"		"0.011111"		// cluj2015_signature_seized
+		"801"		"0.001389"		// cluj2015_signature_seized_foil
+		"803"		"0.011111"		// cluj2015_signature_zeus
+		"804"		"0.001389"		// cluj2015_signature_zeus_foil
+		"806"		"0.011111"		// cluj2015_signature_allu
+		"807"		"0.001389"		// cluj2015_signature_allu_foil
+		"809"		"0.011111"		// cluj2015_signature_forest
+		"810"		"0.001389"		// cluj2015_signature_forest_foil
+		"812"		"0.011111"		// cluj2015_signature_friberg
+		"813"		"0.001389"		// cluj2015_signature_friberg_foil
+		"815"		"0.011111"		// cluj2015_signature_getright
+		"816"		"0.001389"		// cluj2015_signature_getright_foil
+		"818"		"0.011111"		// cluj2015_signature_xizt
+		"819"		"0.001389"		// cluj2015_signature_xizt_foil
+		"821"		"0.011111"		// cluj2015_signature_aizy
+		"822"		"0.001389"		// cluj2015_signature_aizy_foil
+		"824"		"0.011111"		// cluj2015_signature_kjaerbye
+		"825"		"0.001389"		// cluj2015_signature_kjaerbye_foil
+		"827"		"0.011111"		// cluj2015_signature_msl
+		"828"		"0.001389"		// cluj2015_signature_msl_foil
+		"830"		"0.011111"		// cluj2015_signature_pimp
+		"831"		"0.001389"		// cluj2015_signature_pimp_foil
+		"833"		"0.011111"		// cluj2015_signature_tenzki
+		"834"		"0.001389"		// cluj2015_signature_tenzki_foil
+		"836"		"0.011111"		// cluj2015_signature_adren
+		"837"		"0.001389"		// cluj2015_signature_adren_foil
+		"839"		"0.011111"		// cluj2015_signature_elige
+		"840"		"0.001389"		// cluj2015_signature_elige_foil
+		"842"		"0.011111"		// cluj2015_signature_fugly
+		"843"		"0.001389"		// cluj2015_signature_fugly_foil
+		"845"		"0.011111"		// cluj2015_signature_hiko
+		"846"		"0.001389"		// cluj2015_signature_hiko_foil
+		"848"		"0.011111"		// cluj2015_signature_nitro
+		"849"		"0.001389"		// cluj2015_signature_nitro_foil
+		"851"		"0.011111"		// cluj2015_signature_ex6tenz
+		"852"		"0.001389"		// cluj2015_signature_ex6tenz_foil
+		"854"		"0.011111"		// cluj2015_signature_rpk
+		"855"		"0.001389"		// cluj2015_signature_rpk_foil
+		"857"		"0.011111"		// cluj2015_signature_scream
+		"858"		"0.001389"		// cluj2015_signature_scream_foil
+		"860"		"0.011111"		// cluj2015_signature_shox
+		"861"		"0.001389"		// cluj2015_signature_shox_foil
+		"863"		"0.011111"		// cluj2015_signature_smithzz
+		"864"		"0.001389"		// cluj2015_signature_smithzz_foil
+		"866"		"0.011111"		// cluj2015_signature_cajunb
+		"867"		"0.001389"		// cluj2015_signature_cajunb_foil
+		"869"		"0.011111"		// cluj2015_signature_device
+		"870"		"0.001389"		// cluj2015_signature_device_foil
+		"872"		"0.011111"		// cluj2015_signature_dupreeh
+		"873"		"0.001389"		// cluj2015_signature_dupreeh_foil
+		"875"		"0.011111"		// cluj2015_signature_karrigan
+		"876"		"0.001389"		// cluj2015_signature_karrigan_foil
+		"878"		"0.011111"		// cluj2015_signature_xyp9x
+		"879"		"0.001389"		// cluj2015_signature_xyp9x_foil
+		"881"		"0.011111"		// cluj2015_signature_furlan
+		"882"		"0.001389"		// cluj2015_signature_furlan_foil
+		"884"		"0.011111"		// cluj2015_signature_gruby
+		"885"		"0.001389"		// cluj2015_signature_gruby_foil
+		"887"		"0.011111"		// cluj2015_signature_hyper
+		"888"		"0.001389"		// cluj2015_signature_hyper_foil
+		"890"		"0.011111"		// cluj2015_signature_peet
+		"891"		"0.001389"		// cluj2015_signature_peet_foil
+		"893"		"0.011111"		// cluj2015_signature_rallen
+		"894"		"0.001389"		// cluj2015_signature_rallen_foil
+		"896"		"0.011111"		// cluj2015_signature_byali
+		"897"		"0.001389"		// cluj2015_signature_byali_foil
+		"899"		"0.011111"		// cluj2015_signature_neo
+		"900"		"0.001389"		// cluj2015_signature_neo_foil
+		"902"		"0.011111"		// cluj2015_signature_pasha
+		"903"		"0.001389"		// cluj2015_signature_pasha_foil
+		"905"		"0.011111"		// cluj2015_signature_snax
+		"906"		"0.001389"		// cluj2015_signature_snax_foil
+		"908"		"0.011111"		// cluj2015_signature_taz
+		"909"		"0.001389"		// cluj2015_signature_taz_foil
+		"912"		"0.111111"		// cluj2015_team_nip_foil
+		"915"		"0.111111"		// cluj2015_team_dig_foil
+		"918"		"0.111111"		// cluj2015_team_clg_foil
+		"921"		"0.111111"		// cluj2015_team_vex_foil
+		"924"		"0.111111"		// cluj2015_team_flip_foil
+		"927"		"0.111111"		// cluj2015_team_liq_foil
+		"930"		"0.111111"		// cluj2015_team_mss_foil
+		"933"		"0.111111"		// cluj2015_team_navi_foil
+		"936"		"0.111111"		// cluj2015_team_vp_foil
+		"939"		"0.111111"		// cluj2015_team_c9_foil
+		"942"		"0.111111"		// cluj2015_team_g2_foil
+		"945"		"0.111111"		// cluj2015_team_tit_foil
+		"948"		"0.111111"		// cluj2015_team_tsolo_foil
+		"951"		"0.111111"		// cluj2015_team_nv_foil
+		"954"		"0.111111"		// cluj2015_team_fntc_foil
+		"957"		"0.111111"		// cluj2015_team_lumi_foil
+		"960"		"0.222222"		// cluj2015_team_dhc_foil
+		"962"		"0.138889"		// pinups_ivette
+		"963"		"0.138889"		// pinups_kimberly
+		"964"		"0.138889"		// pinups_martha
+		"965"		"0.138889"		// pinups_merietta
+		"966"		"0.138889"		// pinups_scherry
+		"967"		"0.138889"		// pinups_tamara
+		"968"		"0.027778"		// pinups_ivette_holo
+		"969"		"0.027778"		// pinups_kimberly_holo
+		"970"		"0.027778"		// pinups_martha_holo
+		"971"		"0.027778"		// pinups_merietta_holo
+		"972"		"0.027778"		// pinups_scherry_holo
+		"973"		"0.027778"		// pinups_tamara_holo
+		"974"		"0.161290"		// slid3_boom
+		"975"		"0.032258"		// slid3_boom_holo
+		"976"		"0.006452"		// slid3_boom_foil
+		"977"		"0.161290"		// slid3_countdown
+		"978"		"0.032258"		// slid3_countdown_holo
+		"979"		"0.006452"		// slid3_countdown_foil
+		"980"		"0.161290"		// slid3_dontworryigotcha
+		"981"		"0.032258"		// slid3_dontworryigotcha_holo
+		"982"		"0.006452"		// slid3_dontworryigotcha_foil
+		"983"		"0.161290"		// slid3_hardclucklife
+		"984"		"0.032258"		// slid3_hardclucklife_holo
+		"985"		"0.006452"		// slid3_hardclucklife_foil
+		"986"		"0.161290"		// slid3_moveit
+		"987"		"0.032258"		// slid3_moveit_holo
+		"988"		"0.006452"		// slid3_moveit_foil
+		"989"		"0.096154"		// team_roles_awper
+		"990"		"0.096154"		// team_roles_baiter
+		"991"		"0.096154"		// team_roles_bomber
+		"992"		"0.096154"		// team_roles_bot
+		"993"		"0.096154"		// team_roles_fragger
+		"994"		"0.096154"		// team_roles_leader
+		"995"		"0.096154"		// team_roles_lurker
+		"996"		"0.096154"		// team_roles_nader
+		"997"		"0.096154"		// team_roles_ninja
+		"998"		"0.096154"		// team_roles_support
+		"1005"		"0.038462"		// team_roles_pro_foil
+	}
+
+	// map -> its collection (skin grade odds = config.txt rarity weights) + its souvenir packages (def index + weight).
+	// A map that is not here uses "default" if you add one; without "default" those maps give no map items.
+	"maps"
+	{
+		"de_dust"
+		{
+			"collection"	"set_dust"
+		}
+		"de_aztec"
+		{
+			"collection"	"set_aztec"
+		}
+		"de_vertigo"
+		{
+			"collection"	"set_vertigo"
+		}
+		"de_inferno"
+		{
+			"collection"	"set_inferno"
+			"souvenirs"
+			{
+				"4023"	"1"		// crate_esl14_promo_de_inferno
+				"4032"	"1"		// crate_dhw14_promo_de_inferno
+				"4080"	"1"		// crate_eslkatowice2015_promo_de_inferno
+				"4133"	"1"		// crate_eslcologne2015_promo_de_inferno
+				"4178"	"1"		// crate_cluj2015_promo_de_inferno
+			}
+		}
+		"cs_militia"
+		{
+			"collection"	"set_militia"
+		}
+		"de_nuke"
+		{
+			"collection"	"set_nuke"
+			"souvenirs"
+			{
+				"4025"	"1"		// crate_esl14_promo_de_nuke
+				"4034"	"1"		// crate_dhw14_promo_de_nuke
+				"4082"	"1"		// crate_eslkatowice2015_promo_de_nuke
+			}
+		}
+		"cs_office"
+		{
+			"collection"	"set_office"
+		}
+		"cs_assault"
+		{
+			"collection"	"set_assault"
+		}
+		"de_dust2"
+		{
+			"collection"	"set_dust_2"
+			"souvenirs"
+			{
+				"4022"	"1"		// crate_esl14_promo_de_dust2
+				"4031"	"1"		// crate_dhw14_promo_de_dust2
+				"4079"	"1"		// crate_eslkatowice2015_promo_de_dust2
+				"4131"	"1"		// crate_eslcologne2015_promo_de_dust2
+				"4176"	"1"		// crate_cluj2015_promo_de_dust2
+			}
+		}
+		"de_train"
+		{
+			"collection"	"set_train"
+			"souvenirs"
+			{
+				"4137"	"1"		// crate_eslcologne2015_promo_de_train
+				"4182"	"1"		// crate_cluj2015_promo_de_train
+			}
+		}
+		"de_mirage"
+		{
+			"collection"	"set_mirage"
+			"souvenirs"
+			{
+				"4024"	"1"		// crate_esl14_promo_de_mirage
+				"4033"	"1"		// crate_dhw14_promo_de_mirage
+				"4081"	"1"		// crate_eslkatowice2015_promo_de_mirage
+				"4132"	"1"		// crate_eslcologne2015_promo_de_mirage
+				"4177"	"1"		// crate_cluj2015_promo_de_mirage
+			}
+		}
+		"cs_italy"
+		{
+			"collection"	"set_italy"
+		}
+		"de_lake"
+		{
+			"collection"	"set_lake"
+		}
+		"de_safehouse"
+		{
+			"collection"	"set_safehouse"
+		}
+		"de_bank"
+		{
+			"collection"	"set_bank"
+		}
+		"de_overpass"
+		{
+			"collection"	"set_overpass"
+			"souvenirs"
+			{
+				"4028"	"1"		// crate_esl14_promo_de_overpass
+				"4037"	"1"		// crate_dhw14_promo_de_overpass
+				"4085"	"1"		// crate_eslkatowice2015_promo_de_overpass
+				"4135"	"1"		// crate_eslcologne2015_promo_de_overpass
+				"4180"	"1"		// crate_cluj2015_promo_de_overpass
+			}
+		}
+		"de_cbble"
+		{
+			"collection"	"set_cobblestone"
+			"souvenirs"
+			{
+				"4027"	"1"		// crate_esl14_promo_de_cbble
+				"4036"	"1"		// crate_dhw14_promo_de_cbble
+				"4084"	"1"		// crate_eslkatowice2015_promo_de_cbble
+				"4134"	"1"		// crate_eslcologne2015_promo_de_cbble
+				"4179"	"1"		// crate_cluj2015_promo_de_cbble
+			}
+		}
+		"ar_baggage"
+		{
+			"collection"	"set_baggage"
+		}
+		"de_cache"
+		{
+			"collection"	"set_cache"
+			"souvenirs"
+			{
+				"4026"	"1"		// crate_esl14_promo_de_cache
+				"4035"	"1"		// crate_dhw14_promo_de_cache
+				"4083"	"1"		// crate_eslkatowice2015_promo_de_cache
+				"4136"	"1"		// crate_eslcologne2015_promo_de_cache
+				"4181"	"1"		// crate_cluj2015_promo_de_cache
+			}
+		}
+	}
+}

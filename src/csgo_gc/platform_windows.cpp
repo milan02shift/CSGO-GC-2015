@@ -1,0 +1,316 @@
+#include "stdafx.h"
+#include "platform.h"
+#include "config.h" // yuck
+#include <windows.h>
+
+namespace Platform
+{
+
+using ConColorMsg_t = void (*)(const uint8_t *, const char *, ...);
+static ConColorMsg_t s_ConColorMsg;
+
+void Initialize()
+{
+    // remove the old log file
+    DeleteFileA("gc_log.txt");
+
+    HMODULE tier0 = GetModuleHandleW(L"tier0.dll");
+    if (tier0)
+    {
+        s_ConColorMsg = (ConColorMsg_t)GetProcAddress(tier0, "?ConColorMsg@@YAXABVColor@@PBDZZ");
+    }
+}
+
+void PrintV(std::string_view fmt, std::format_args args)
+{
+    LogOutput logOutput = GetConfig().m_logOutput;
+    if (logOutput <= LogOutputNone)
+    {
+        // no logging
+        return;
+    }
+
+    std::string buffer = std::vformat(fmt, args);
+
+    if (s_ConColorMsg)
+    {
+        uint8_t color[4] = { 0, 255, 128, 255 };
+        s_ConColorMsg(color, "[GC] %s", buffer.c_str());
+    }
+
+    // optionally also log to file
+    if (logOutput >= LogOutputFile)
+    {
+        // timestamp it
+        auto now = std::chrono::system_clock::now();
+        std::string nowString = std::format("{:%H:%M:%S}", now);
+
+        FILE *f = fopen("gc_log.txt", "a");
+        fprintf(f, "[%s] %s", nowString.c_str(), buffer.c_str());
+        fclose(f);
+    }
+}
+
+void Error(const char *format, ...)
+{
+    va_list ap;
+    char buffer[4096];
+
+    va_start(ap, format);
+    vsnprintf(buffer, sizeof(buffer), format, ap);
+    va_end(ap);
+
+    MessageBoxA(nullptr, buffer, "csgo_gc", MB_OK | MB_ICONERROR);
+    ExitProcess(1);
+}
+
+bool SteamClientPath(void *buffer, size_t bufferSize)
+{
+    HMODULE steamclient = GetModuleHandleW(L"steamclient.dll");
+    DWORD result = GetModuleFileNameW(steamclient, reinterpret_cast<wchar_t *>(buffer), bufferSize / sizeof(wchar_t));
+    return (result > 0 && result < bufferSize);
+}
+
+void *LoadDynamicLibrary(const void *pathBuffer)
+{
+    const wchar_t *path = reinterpret_cast<const wchar_t *>(pathBuffer);
+    return LoadLibraryExW(path, nullptr, LOAD_LIBRARY_SEARCH_DLL_LOAD_DIR | LOAD_LIBRARY_SEARCH_DEFAULT_DIRS);
+}
+
+void *GetSymbol(void *handle, const char *symbol)
+{
+    return GetProcAddress(static_cast<HMODULE>(handle), symbol);
+}
+
+void SetEnvVar(const char *name, const char *value)
+{
+    SetEnvironmentVariableA(name, value);
+}
+
+static void *Q_memmem(const void *_haystack, size_t haystack_len, const void *_needle, size_t needle_len)
+{
+    uint8_t *haystack = (uint8_t *)_haystack;
+    uint8_t *needle = (uint8_t *)_needle;
+
+    uint8_t *ptr = haystack;
+    uint8_t *end = haystack + haystack_len;
+
+    while ((size_t)(end - ptr) >= needle_len)
+    {
+        ptr = (uint8_t *)memchr(ptr, *needle, end - ptr);
+        if (!ptr)
+        {
+            return NULL;
+        }
+
+        if (!memcmp(ptr, needle, needle_len))
+        {
+            return ptr;
+        }
+
+        ptr++;
+    }
+
+    return NULL;
+}
+
+bool PatchGraffitiPublicKey(std::string_view moduleName, const void *original, const void *replacement, size_t size)
+{
+    std::string actualModuleName;
+    actualModuleName.assign(moduleName);
+    actualModuleName.append(".dll");
+
+    HMODULE module = GetModuleHandleA(actualModuleName.c_str());
+    if (!module)
+    {
+        return false;
+    }
+
+    LPBYTE moduleBase = reinterpret_cast<LPBYTE>(module);
+    PIMAGE_DOS_HEADER dosHeader = reinterpret_cast<PIMAGE_DOS_HEADER>(moduleBase);
+    PIMAGE_NT_HEADERS ntHeaders = reinterpret_cast<PIMAGE_NT_HEADERS>(moduleBase + dosHeader->e_lfanew);
+    DWORD moduleSize = ntHeaders->OptionalHeader.SizeOfImage;
+
+    void *address = Q_memmem(moduleBase, moduleSize, original, size);
+    if (!address)
+    {
+        return false;
+    }
+
+    DWORD oldProtect;
+    if (VirtualProtect(address, size, PAGE_READWRITE, &oldProtect))
+    {
+        memcpy(address, replacement, size);
+        VirtualProtect(address, size, oldProtect, &oldProtect);
+        return true;
+    }
+
+    return false;
+}
+
+// FIXME: generalize and use for graffiti public key as well
+static bool GetCodeSection(HMODULE module, uint8_t **pstart, uint8_t **pend)
+{
+    uint8_t *base = reinterpret_cast<uint8_t *>(module);
+
+    PIMAGE_DOS_HEADER dosHeader = reinterpret_cast<PIMAGE_DOS_HEADER>(base);
+    PIMAGE_NT_HEADERS ntHeaders = reinterpret_cast<PIMAGE_NT_HEADERS>(base + dosHeader->e_lfanew);
+
+    PIMAGE_SECTION_HEADER sectionHeader = IMAGE_FIRST_SECTION(ntHeaders);
+
+    for (WORD i = 0; i < ntHeaders->FileHeader.NumberOfSections; i++)
+    {
+        if (sectionHeader[i].Characteristics & IMAGE_SCN_CNT_CODE)
+        {
+            DWORD sectionStart = sectionHeader[i].VirtualAddress;
+            DWORD sectionSize = sectionHeader[i].Misc.VirtualSize;
+            *pstart = base + sectionStart;
+            *pend = *pstart + sectionSize;
+            return true;
+        }
+    }
+
+    return false;
+}
+
+static uint8_t *FindUint32FromCode(uint8_t *start, uint8_t *end, uint32_t value)
+{
+    void *result = Q_memmem(start, end - start, &value, sizeof(value));
+    return static_cast<uint8_t *>(result);
+}
+
+// the server browser filters out servers with appid < 200 or > 900 unless it's garry's mod,
+// so replace gmod appid (4000) with the requested one
+bool PatchServerBrowserAppId(uint32_t appId)
+{
+    HMODULE module = GetModuleHandleA("serverbrowser.dll");
+    if (!module)
+    {
+        // shouldn't happen
+        return false;
+    }
+
+    uint8_t *codeStart, *codeEnd;
+    if (!GetCodeSection(module, &codeStart, &codeEnd))
+    {
+        // shouldn't happen
+        return false;
+    }
+
+    // FIXME: what would be an actually suitable delta? 64 is an overkill
+    constexpr size_t MaxDelta = 64;
+    uint8_t *searchStart = codeStart;
+
+    while (searchStart < codeEnd)
+    {
+        // look for gmod first
+        uint8_t *ptr4000 = FindUint32FromCode(searchStart, codeEnd, 4000);
+        if (!ptr4000)
+        {
+            break;
+        }
+
+        // look up min and max addresses for 200 and 900
+        // this is effectively always an overkill, but we want to make sure
+        uint8_t *rangeStart = (ptr4000 >= codeStart + MaxDelta) ? (ptr4000 - MaxDelta) : codeStart;
+        uint8_t *rangeEnd = (ptr4000 + MaxDelta <= codeEnd) ? (ptr4000 + MaxDelta) : codeEnd;
+
+        // might compile to 199 or 901, so check all 4 and patch if 2 are found (bruh)
+        bool foundLow = FindUint32FromCode(rangeStart, rangeEnd, 200);
+        if (!foundLow)
+        {
+            foundLow = FindUint32FromCode(rangeStart, rangeEnd, 199);
+        }
+
+        bool foundHigh = FindUint32FromCode(rangeStart, rangeEnd, 900);
+        if (!foundHigh)
+        {
+            foundHigh = FindUint32FromCode(rangeStart, rangeEnd, 901);
+        }
+
+        if (foundLow && foundHigh)
+        {
+            DWORD oldProtect;
+
+            // if we find both, this should be the address we need to patch --> replace gmod appid with the target one
+            if (VirtualProtect(ptr4000, sizeof(uint32_t), PAGE_EXECUTE_READWRITE, &oldProtect))
+            {
+                *reinterpret_cast<uint32_t *>(ptr4000) = appId;
+                VirtualProtect(ptr4000, sizeof(uint32_t), oldProtect, &oldProtect);
+
+                // might want to do this since we're patching so late
+                FlushInstructionCache(GetCurrentProcess(), ptr4000, sizeof(uint32_t));
+            }
+            else
+            {
+                return false;
+            }
+
+            return true;
+        }
+
+        searchStart = ptr4000 + 1;
+    }
+
+    return false;
+}
+
+bool RemoveFile(const char *path)
+{
+    return DeleteFileA(path) ? true : false;
+}
+
+// CS:GO 2015 (1.35.1.6) client.dll: CScaleformComponent_Loadout::IsLoadoutAllowed (rva 0x3c0220, __thiscall).
+// In game it allows the ESC -> Inventory button only for spectators, deathmatch, or when a component flag is set
+// (game types/modes via IGameTypes, cvars game_online + mp_do_warmup_offine). While a server keeps our inventory
+// it is patched to "mov al, 1; ret", the original 3 bytes are written back when we leave.
+bool SetInventoryAlwaysAllowed(bool enable)
+{
+    HMODULE client = GetModuleHandleA("client.dll");
+    if (!client)
+    {
+        return false;
+    }
+
+    uint8_t *code = reinterpret_cast<uint8_t *>(client) + 0x3c0220;
+
+    // push edi; mov edi, ecx; mov ecx, [abs] (4 relocated bytes skipped); mov eax, [ecx]; mov eax, [eax+6c]; call eax
+    static const uint8_t Original[] = { 0x57, 0x8b, 0xf9 };
+    static const uint8_t Patched[] = { 0xb0, 0x01, 0xc3 };
+    static const uint8_t Head[] = { 0x8b, 0x0d };
+    static const uint8_t Tail[] = { 0x8b, 0x01, 0x8b, 0x40, 0x6c, 0xff, 0xd0, 0x84, 0xc0, 0x75, 0x04, 0xb0, 0x01, 0x5f, 0xc3 };
+
+    MEMORY_BASIC_INFORMATION info{};
+    if (!VirtualQuery(code, &info, sizeof(info)) || info.State != MEM_COMMIT)
+    {
+        return false;
+    }
+
+    const bool isOriginal = !memcmp(code, Original, sizeof(Original));
+    const bool isPatched = !memcmp(code, Patched, sizeof(Patched));
+    if ((!isOriginal && !isPatched) || memcmp(code + 3, Head, sizeof(Head)) || memcmp(code + 9, Tail, sizeof(Tail)))
+    {
+        return false;
+    }
+
+    const uint8_t *wanted = enable ? Patched : Original;
+    if (!memcmp(code, wanted, 3))
+    {
+        return true;
+    }
+
+    DWORD oldProtect;
+    if (!VirtualProtect(code, 3, PAGE_EXECUTE_READWRITE, &oldProtect))
+    {
+        return false;
+    }
+
+    memcpy(code, wanted, 3);
+    VirtualProtect(code, 3, oldProtect, &oldProtect);
+    FlushInstructionCache(GetCurrentProcess(), code, 3);
+
+    Print("In-game inventory: {}\n", enable ? "always allowed (server inventory)" : "game rule");
+    return true;
+}
+
+} // namespace Platform

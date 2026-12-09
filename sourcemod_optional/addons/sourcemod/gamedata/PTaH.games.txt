@@ -1,0 +1,24 @@
+/**
+ * PTaH 2015 gamedata - CS:GO 1.35.1.6 (Dec 2015, ServerVersion 254).
+ * Only the two offsets the ClientConnectPre hook needs. Verified on the 2015 server bin/engine.so:
+ * CBaseServer vtable (SourceHook index): ConnectClient = 55, RejectConnection = 53 (linux) - same as modern PTaH.
+ */
+"Games"
+{
+	"csgo"
+	{
+		"Offsets"
+		{
+			"CBaseServer::ConnectClient"
+			{
+				"windows"	"54"
+				"linux"		"55"
+			}
+			"CBaseServer::RejectConnection"
+			{
+				"windows"	"52"
+				"linux"		"53"
+			}
+		}
+	}
+}

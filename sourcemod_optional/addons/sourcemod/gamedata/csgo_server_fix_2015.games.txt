@@ -1,0 +1,77 @@
+/**
+ * CS:GO Server Fix 2015 - gamedata for CS:GO 1.35.1.6 (Dec 2015, ServerVersion 254).
+ * Parts: No Lobby Reservation + BanId Fix + Direct Connect. Linux only (the 2015 server is Linux).
+ * Signatures/offsets verified on the 2015 server bin/engine.so:
+ *   CBaseServer::IsExclusiveToLobbyConnections @ 0x168E50, "test al,al" (84 C0) at +0x13 (19).
+ *   Filter_IsUserBanned @ 0x264D90. The two absolute data addresses in its prologue (mov eax,[abs];
+ *     cmp eax,abs) are relocated at load, so they are wildcards (2A) in the signature.
+ *   CBaseServer::ReplyChallenge: lobby id write at 0x174176 (sig start):
+ *     WriteByte(pw) ; mov [esp+4],0xFFFFFFFF (+23) ; mov [esp+8],0xFFFFFFFF (+31) ; WriteLongLong.
+ * Patched bytes are wildcards (2A) in the signatures, so a reload over already-patched memory still finds them.
+ */
+"Games"
+{
+	"csgo"
+	{
+		// NOTE: SM 1.7's "Keys" section is FLAT - it does NOT resolve a nested "linux"/"windows"
+		// block the way "Offsets"/"Signatures" do (that was added in a later SM). This build is Linux
+		// only, so the patch bytes are stored as plain Linux values here.
+		"Keys"
+		{
+			// No Lobby Reservation - IsExclusiveToLobbyConnections(): test al,al (84 C0) -> xor al,al (30 C0)
+			"CBaseServer::IsExclusiveToLobbyConnections_Patch"			"30 C0"
+			"CBaseServer::IsExclusiveToLobbyConnections_Patch_Check"	"84 C0"
+
+			// Direct Connect - ReplyChallenge(): lobby id 0xFFFFFFFFFFFFFFFF -> 0 (low dword, mov [esp+8], high dword)
+			"CBaseServer::ReplyChallenge_LobbyId_Patch"					"00 00 00 00 C7 44 24 08 00 00 00 00"
+			"CBaseServer::ReplyChallenge_LobbyId_Patch_Check"			"FF FF FF FF C7 44 24 08 FF FF FF FF"
+		}
+
+		"Offsets"
+		{
+			"CBaseServer::IsExclusiveToLobbyConnections_Patch"
+			{
+				"linux"		"19"
+			}
+			"CBaseServer::ReplyChallenge_LobbyId_Patch"
+			{
+				"linux"		"23"
+			}
+		}
+
+		"Addresses"
+		{
+			"CBaseServer::IsExclusiveToLobbyConnections"
+			{
+				"signature"	"CBaseServer::IsExclusiveToLobbyConnections"
+			}
+			"CBaseServer::ReplyChallenge_LobbyId"
+			{
+				"signature"	"CBaseServer::ReplyChallenge_LobbyId"
+			}
+		}
+
+		"Signatures"
+		{
+			// engine.so 0x168E50: const member, calls vtable+0x60 then xor edx,edx; test al,al (patched byte = 2A)
+			"CBaseServer::IsExclusiveToLobbyConnections"
+			{
+				"library"	"engine"
+				"linux"		"\x55\x89\xE5\x83\xEC\x18\x8B\x45\x08\x8B\x10\x89\x04\x24\xFF\x52\x60\x31\xD2\x2A\xC0"
+			}
+			// engine.so 0x174176 (inside CBaseServer::ReplyChallenge): movzx eax,[ebp-0x638]; WriteByte(pw);
+			// then the two 0xFFFFFFFF halves of the lobby id (2A) and the WriteLongLong call. Unique in engine.so.
+			"CBaseServer::ReplyChallenge_LobbyId"
+			{
+				"library"	"engine"
+				"linux"		"\x0F\xB6\x85\xC8\xF9\xFF\xFF\x89\x34\x24\x89\x44\x24\x04\xE8\x2A\x2A\x2A\x2A\xC7\x44\x24\x04\x2A\x2A\x2A\x2A\xC7\x44\x24\x08\x2A\x2A\x2A\x2A\x89\x34\x24\xE8"
+			}
+			// engine.so 0x264D90: walks the "banid" list (BanId Fix). 2A = relocated absolute address.
+			"Filter_IsUserBanned"
+			{
+				"library"	"engine"
+				"linux"		"\x55\x89\xE5\x57\x56\x53\x83\xEC\x2C\xA1\x2A\x2A\x2A\x2A\x3D\x2A\x2A\x2A\x2A\x0F\x84\xC7\x00\x00\x00\x8B\x10"
+			}
+		}
+	}
+}
